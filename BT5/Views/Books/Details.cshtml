@@ -1,0 +1,47 @@
+@model BT5.Models.Book
+
+@{
+    ViewData["Title"] = "Chi tiết sách";
+}
+
+<div class="row mt-4">
+    <div class="col-md-3">
+        <h3 class="font-weight-normal mb-3" style="font-size: 28px;">Chủ đề</h3>
+        <ul style="list-style-type: disc; padding-left: 20px;">
+            @if (ViewBag.Categories != null)
+            {
+                foreach (var item in ViewBag.Categories)
+                {
+                    <li class="mb-1">
+                        <a asp-controller="Books"
+                           asp-action="Index"
+                           asp-route-categoryId="@item.CategoryId"
+                           class="text-decoration-none" style="color: #337ab7;">
+                            @item.CategoryName
+                        </a>
+                    </li>
+                }
+            }
+        </ul>
+    </div>
+
+    <div class="col-md-9">
+        <h3 class="text-center mb-4 text-uppercase" style="font-size: 24px; color: #333;">Thông tin chi tiết sách</h3>
+        <div class="row">
+            <div class="col-md-5 text-center">
+                <img src="@Model.ImageUrl?.Replace("#", "%23")" class="img-fluid" style="max-height: 400px; border: 1px solid #ddd; padding: 5px;" alt="@Model.Title" />
+            </div>
+            
+            <div class="col-md-7">
+                <h4 style="color: #dc3545; font-weight: bold; font-size: 1.25rem;">Tên sách: @Model.Title</h4>
+                <h5 style="color: #dc3545; font-weight: bold; font-size: 1.1rem;" class="mb-3">Tác giả: @Model.Author</h5>
+                
+                <p style="text-align: justify; font-size: 14px;"><strong>Mô tả: </strong>@Model.Description</p>
+                
+                <p class="mb-4" style="font-size: 14px;"><strong>Giá bán: </strong><span style="color: #dc3545; font-weight: bold;">@Model.Price.ToString("0.####") VNĐ</span></p>
+                
+                <a href="#" class="btn btn-primary" style="background-color: #337ab7; border-color: #2e6da4;">Đặt mua</a>
+            </div>
+        </div>
+    </div>
+</div>
